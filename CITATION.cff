@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it."
+title: "What do image-based QR phishing detectors really learn?"
+authors:
+  - family-names: "[Surname]"
+    given-names: "[Name]"
+type: software
+license: MIT

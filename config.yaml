@@ -1,0 +1,12 @@
+# Settings of the main run (mirrors the first cell of notebooks/01_main_study_PhiUSIIL.ipynb)
+dataset: {name: PhiUSIIL Phishing URL, source: UCI id 967, label_flip: "source 1 = legitimate -> we use 1 = malicious"}
+n_per_class: 50000
+normalize_urls: true          # drop scheme and leading www., prefix http://
+max_url_len: 150
+folds: "md5(host) mod 5; train 0-2, val 3, test 4"
+qr: {modules_per_pixel: 5, canvas_modules: 57, max_version: 8, scan_check: true}
+models: {A: resnet18_imagenet_1ch, B: resnet18_with_distortions_in_training, G: grid_cnn_57x57}
+train: {optimizer: AdamW, weight_decay: 0.05, label_smoothing: 0.1, dropout: 0.3, lr_image: 3.0e-4, lr_grid: 1.0e-3, batch: 64, amp: true, max_epochs: 12, patience: 3, epoch_rule_tol: 0.005}
+seeds: {main: [0], seed_study: [0, 1, 2]}
+distortion_test: {n_images: 1000, families: [blur, low_res, noise, sticker, rotate, jpeg], levels: 3}
+attack_test: {n_malicious_images: 500, attacks: [FGSM, PGD-10], budgets_of_255: [2, 4, 8], binarization_threshold: 0.5}
