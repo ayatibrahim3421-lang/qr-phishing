@@ -1,7 +1,7 @@
 # What do image-based QR phishing detectors really learn?
 
 Course project (MSc AI & Data Analytics, Palestine Ahliya University – Introduction to Deep Learning, guided research study).
-Author: **[Ayat Ibrahim AbuSheikha]** · Supervisor: **[Dr.Hayitham Hijazi]**
+Author: **Ayat Ibrahim AbuSheikha** · Supervisor: **Dr.Hayitham Hijazi**
 
 **Question.** Does a CNN that classifies QR-code *images* as benign / malicious learn more than QR size and URL length? How robust is it to camera-like distortions and tiny pixel attacks that keep the code scannable?
 
